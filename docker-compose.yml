@@ -1,0 +1,13 @@
+services:
+  bambuddy-bridge:
+    build: .
+    image: bambuddy-bridge:latest
+    platform: linux/arm64
+    container_name: bambuddy-bridge
+    restart: unless-stopped
+    ports:
+      - "8085:8085"
+    volumes:
+      - ./data:/app/data
+    env_file:
+      - ../.env
